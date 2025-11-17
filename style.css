@@ -1,0 +1,70 @@
+body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex:1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+}
+.star {
+    height:300px;
+    width:300px;
+    background-color: lightcoral;
+    border-radius: 100%;
+    position:absolute;
+}
+
+.planet {
+    width:75px;
+    height: 75px;
+    background-color: mediumslateblue;
+    border-radius: 100%;
+    position:absolute;
+    animation: planetOrbit 10s infinite;
+    animation-timing-function: linear;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.moon {
+    width: 25px;
+    height:25px;
+    background-color: gray;
+    border-radius: 100%;
+    position:absolute;
+    animation: moonOrbit 3s infinite;
+    animation-timing-function: linear;
+}
+
+@keyframes planetOrbit {
+    from{
+        transform: rotateY(0) translate(300px) rotateY(0);
+        z-index: 1;
+
+    }
+    to{
+        transform: rotateY(360deg) translate(300px) rotateY(-360deg);
+        z-index: -2;
+
+        
+    }
+}
+
+@keyframes moonOrbit {
+    from{
+        transform: rotate(0) translate(100px) rotate(0);
+
+    }
+    to{
+        transform: rotate(360deg) translate(100px) rotate(-360deg);
+
+        
+    }
+}
